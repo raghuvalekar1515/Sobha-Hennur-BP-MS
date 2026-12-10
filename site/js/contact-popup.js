@@ -35,7 +35,7 @@
   'use strict';
 
   var ENDPOINT = '/api/lead';
-  var PROJECT = "Sobha Hennur";
+  var PROJECT = "Sobha Parq City";
   var ZONE = "North Bangalore";
   var LEAD_SOURCE = "BP MS Lead";
   var MESSAGE = 'Asked for a call back through the website pop-up.';

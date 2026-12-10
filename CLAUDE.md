@@ -54,9 +54,9 @@ PageSpeed on these sites.
 - **Image names and alt text carry the project name** (the user's rule from
   26 November 2026, every microsite). File names start with the project slug
   and say what the picture shows, plus the project shown when it is another
-  project's: `sobha-hennur-clubhouse-<other-project>.webp` (width variants keep
+  project's: `sobha-parq-city-clubhouse-<other-project>.webp` (width variants keep
   their suffix: `…-480.webp`, `….avif`). Every `<img>` alt contains the
-  project name, at the start where it reads naturally: "Sobha Hennur amenities:
+  project name, at the start where it reads naturally: "Sobha Parq City amenities:
   a clubhouse among gardens". The og:image file and `og:image:alt` follow the
   same rule. `node tools/rename-images.mjs mapping.json` renames every
   variant, rewrites every reference and sets the alt text in one go.
@@ -283,7 +283,7 @@ Review every page against the rules above:
 - Dates agree: `node tools/freshen.mjs --check` passes (visible date, JSON-LD
   and sitemap the same on every page, and every page opens with the home link).
 - Every image alt names the project:
-  `grep -oh '<img[^>]*>' site/*.html | grep -vic 'alt="[^"]*Sobha Hennur'` prints 0.
+  `grep -oh '<img[^>]*>' site/*.html | grep -vic 'alt="[^"]*Sobha Parq City'` prints 0.
 - RERA: a registered project shows its portal-checked number (and the portal
   address) and nothing else about RERA; an unregistered project has no RERA
   mention at all (`grep -rni rera site/` prints nothing).

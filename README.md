@@ -1,6 +1,6 @@
-# Sobha Hennur
+# Sobha Parq City (sobhahennur.co.in)
 
-Static website for Sobha Hennur, a pre-launch Sobha township in the Hennur Road corridor,
+Static website for Sobha Parq City, a pre-launch Sobha township in the Hennur Road corridor,
 North-East Bengaluru. Built on the Ira Moonglade Webflow
 template, served from Cloudflare Workers, with lead capture to KV plus email,
 Telegram and the shared Google Sheet.
@@ -23,6 +23,16 @@ Telegram and the shared Google Sheet.
 > clubhouse lounge, the aerial master plan, the 3D layouts of the nine home types
 > (captioned as indicative) and the service illustrations. Replace them with Sobha's
 > own pictures and plans when they are released.
+>
+> **RENAMED: SOBHA PARQ CITY (10 December 2026).** Sobha announced the launch name
+> Sobha Parq City for the project this site called Sobha Hennur. Every page, the
+> schema, the llms files, the image names and alt text, the form's `Project Name`
+> and the Worker's sheet name now say Sobha Parq City. "Sobha Hennur" stays as an
+> `alternateName` and in the "same project" FAQ, because people still search it
+> and the domain is `sobhahennur.co.in`. Launch facts added with the name: launch
+> planned for December 2026, homes of about 750 to 2,800 sq ft super built-up,
+> prices from about ₹1.3 Cr. RERA is still left out: a registration number has
+> been reported but not checked on rera.karnataka.gov.in yet (CLAUDE.md, RERA).
 >
 > **THE SAME LAND AS SOBHA CHIKKAGUBBI.** Sobha Hennur and Sobha Chikkagubbi are two
 > names for one Sobha land parcel (the same facts and pictures on both source sites).
@@ -125,7 +135,7 @@ Each contact form carries two hidden fields as its first children:
 
 ```html
 <input type="hidden" name="lead_source" value="BP MS Lead">
-<input type="hidden" name="Project Name" value="Sobha Hennur">
+<input type="hidden" name="Project Name" value="Sobha Parq City">
 ```
 
 `form-handler.js` sends the second as the lead's project (the Worker prints it as a
