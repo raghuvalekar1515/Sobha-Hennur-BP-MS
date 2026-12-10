@@ -3285,3 +3285,24 @@ strong,
   position: absolute;
   inset: 0;
 }
+
+/* Page dates under each H1 and the home link that opens each page (CLAUDE.md, Freshness). */
+.page-date {
+  margin: .5rem 0 0;
+  font-size: .82rem;
+  line-height: 1.5;
+  color: #5c5c5c;
+}
+
+.home-link {
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+/* Long unbroken strings, such as the RERA number, wrap instead of widening the page. */
+p, li, dd, dt, td, th, .footer, .site-footer {
+  overflow-wrap: break-word;
+  /* anywhere also lowers the min-content width, so grid and table cells shrink too */
+  overflow-wrap: anywhere;
+}

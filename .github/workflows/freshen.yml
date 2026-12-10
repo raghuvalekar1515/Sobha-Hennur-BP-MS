@@ -1,0 +1,49 @@
+# Moves every page's "updated as on" date forward every 3 days, with a
+# reworded sentence (CLAUDE.md, "Freshness").
+#
+# Runs daily at 06:15 India time. tools/freshen.mjs acts only once 3 days have
+# passed since the last update; it then commits to the branch it ran on, and
+# Cloudflare deploys that push. Scheduled runs happen on the repository's
+# default branch only; "Run workflow" on the Actions tab runs it at once.
+#
+# Search Console stays manual: after each refresh, request indexing for the
+# home page and resubmit sitemap.xml (README, "Freshness").
+name: Refresh page dates
+
+on:
+  schedule:
+    - cron: "45 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freshen
+  cancel-in-progress: false
+
+jobs:
+  freshen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Move the dates if 3 days have passed
+        run: node tools/freshen.mjs --if-due
+
+      - name: Check page, schema and sitemap dates agree
+        run: node tools/freshen.mjs --check
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then echo "Not due; nothing to commit."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh page dates to $(node -p "require('./tools/freshness.json').updated")"
+          git push

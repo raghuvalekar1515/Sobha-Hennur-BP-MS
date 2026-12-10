@@ -7,8 +7,8 @@ Telegram and the shared Google Sheet.
 
 ## Read before editing
 
-> **Built against `CLAUDE.md`**, the standing microsite checklist: no RERA wording
-> anywhere, no source attribution, Sobha's palette and type (self-hosted under
+> **Built against `CLAUDE.md`**, the standing microsite checklist: RERA only as
+> the registered number with its portal address, no source attribution, Sobha's palette and type (self-hosted under
 > `site/fonts/`), the "S" monogram instead of the builder's logo, the hidden
 > `Project Name` and `lead_source` fields on every form, the 5-second pop-up and offer buttons, and
 > no em dashes anywhere in the copy (the build fails if one appears).
@@ -31,9 +31,25 @@ Telegram and the shared Google Sheet.
 > `alternateName` and in the "same project" FAQ, because people still search it
 > and the domain is `sobhahennur.co.in`. Launch facts added with the name: launch
 > planned for December 2026, homes of about 750 to 2,800 sq ft super built-up,
-> prices from about ₹1.3 Cr. RERA is still left out: a registration number has
-> been reported but not checked on rera.karnataka.gov.in yet (CLAUDE.md, RERA).
+> prices from about ₹1.3 Cr. (Superseded on the same day; see below.)
 >
+> **RERA REGISTERED (10 December 2026).** K-RERA registered the project as Sobha
+> Parqcity on 9 December 2026, in four phases. Phase 1 (Wings 16 to 19) is
+> `PRM/KA/RERA/1251/446/PR/091226/009161`, completion 30 June 2033; Phase 4 completes by
+> 30 June 2035. The number is in the overview facts, every footer, the FAQs, the
+> JSON-LD `additionalProperty` and a new `/rera` page, always with
+> "rera.karnataka.gov.in". The numbers of Phases 2 to 4 are left out until each
+> is seen on the portal. The project facts now follow the registration: about
+> 36.35 acres, about 3,107 apartments (1 BHK 207, 2 BHK 676, 3 BHK 2,008, 4 BHK
+> 216), 19 wings of 32 to 38 floors, approving authority BDA, launch December
+> 2026, prices on request, and the 13 amenities of the client sheet. Every older
+> figure (50.45 acres, 4,463 homes, 13 towers, 42 floors, nine home types,
+> ₹1.3 Cr, 750 to 2,800 sq ft, 37% green cover, 5,029 parking spaces, the
+> commercial precinct) is gone from the site. The old aerial master plan and the
+> banking, help-desk and learning-space illustrations were removed with it, and
+> the old 3D floor-plan layouts (pre-registration unit types) too: the floor plans
+> page shows apartment renders and says the registered unit plans come at launch.
+> Every page now carries a published and updated date (Freshness, below).
 > **THE SAME LAND AS SOBHA CHIKKAGUBBI.** Sobha Hennur and Sobha Chikkagubbi are two
 > names for one Sobha land parcel (the same facts and pictures on both source sites).
 > This microsite is written separately, from the Hennur Road side, with its own copy,
@@ -50,7 +66,7 @@ logo and palette are this project's, generated from one facts file.
 
 ```
 site/            The website. The only directory served.
-  *.html         15 pages
+  *.html         16 pages, among them the RERA page (rera.html)
   robots.txt sitemap.xml   crawler files
   css/bootstrap.min.css  Bootstrap 6, trimmed to the classes the pages use
   css/site.css   the site's design, on Bootstrap's tokens
@@ -60,9 +76,12 @@ site/            The website. The only directory served.
   js/form-handler.js   posts the contact form to /api/lead
 worker/
   index.js       lead endpoint; everything else falls through to site/
-  test.mjs       56 assertions, no dependencies
+  test.mjs       63 assertions, no dependencies
 tools/
   assets.mjs     rebuilds the two Bootstrap files (not part of the deploy)
+  freshen.mjs    moves the page dates every 3 days (Freshness, below)
+  freshness.json its state: the last updated date and the sentence cycle
+.github/workflows/freshen.yml   runs freshen.mjs daily; it acts once 3 days have passed
 wrangler.jsonc   bindings and deploy config
 ```
 
@@ -255,8 +274,8 @@ account, which holds them and writes the row. `/api/lead/status` reports
 The row's Page URL column is the full URL (`https://sobhahennur.co.in/price`),
 which is how the shared sheet tells this site from the others. Every row also
 names the project, the same whatever page or form the lead came from: Project
-Name `Sobha Hennur`, City `Bangalore`, Project Zone `North Bangalore`, Project
-Status `Pre Launch`, Project Type `1, 2, 3 & 4 BHK Apartments` and Project Location
+Name `Sobha Parq City`, City `Bangalore`, Project Zone `North Bangalore`, Project
+Status `RERA registered, upcoming`, Project Type `1, 2, 3 & 4 BHK Apartments` and Project Location
 `Hennur Road` (`SHEET_PROJECT` in `worker/index.js`). Lead City is the visitor's
 city, as Cloudflare places them from their IP address: a guide, not an
 address. Keep **assetz-mizu-ki** deployed under that
@@ -272,7 +291,7 @@ node worker/sheet.test.mjs   # the sheet channel, no account needed
 ## Verifying
 
 ```sh
-node worker/test.mjs        # 56 assertions, no account needed
+node worker/test.mjs        # 63 assertions, no account needed
 ```
 
 After a deploy, through the edge cache - `cf-cache-status: HIT` will otherwise
@@ -314,7 +333,7 @@ both.
 
 **Phone validation is deliberately permissive.** The form is `type="tel"` with
 no pattern, so a visitor abroad can type a country code that the browser
-accepts. An Indian mobile is normalised to ten digits; any other 8–15 digit
+accepts. An Indian mobile is normalised to ten digits; any other 8 to 15 digit
 number is kept rather than rejected, because losing an overseas enquiry costs
 more than storing an odd number.
 
@@ -422,3 +441,17 @@ A second and third bot can be added as `TELEGRAM_BOT_TOKEN_2` /
 `TELEGRAM_CHAT_IDS_2` and `_3`; each posts to its own chats. Every message has
 a `Zone:` line, from the forms' hidden `Zone` field. Leads still reach e-mail,
 KV and the Google Sheet whether or not Telegram is set up.
+
+## Freshness
+
+Every page shows "Published … · … updated as on …" under its H1, and the same
+two dates are its JSON-LD `datePublished` / `dateModified` and its `<lastmod>`
+in `sitemap.xml`. `node tools/freshen.mjs` moves the updated date to today and
+rewords the sentence; `node tools/freshen.mjs --check` must pass before every
+push. The workflow runs it daily and commits once 3 days have passed. After
+each refresh, request indexing for the home page in Search Console and resubmit
+the sitemap (by hand; there is no API for it).
+
+Published dates: 21 October 2026 for the original pages, 25 November 2026 for
+`about-builder` and `vs-goyal-kannuru`, and 10 December 2026 for `rera`.
+They never move; freshen reads them from each page's JSON-LD `datePublished`.

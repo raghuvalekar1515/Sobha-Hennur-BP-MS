@@ -260,7 +260,7 @@
       timer = window.setTimeout(autoOpen, RETRY_MS);
       return;
     }
-    open('price');
+    open('brochure');
   }
 
   function submit(e) {

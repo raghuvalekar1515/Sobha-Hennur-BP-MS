@@ -500,7 +500,7 @@ const SHEET_PROJECT = {
      North tab and the lead reaches the North group. Hennur Road is North, as
      on the Assetz Mizu Ki, CKPC Hennur Road and earlier Sobha Hennur sites. */
   zone: "North Bangalore",
-  status: "Pre Launch",
+  status: "RERA registered, upcoming",
   type: "1, 2, 3 & 4 BHK Apartments",
   location: "Hennur Road"
 };
