@@ -3559,3 +3559,55 @@ p, li, dd, dt, td, th, .footer, .site-footer {
   .sx-side:has(table) .sx-aside_media,
   .sx-split:has(table) .sx-fig { max-width: 30rem; }
 }
+
+/* The closing band (10 December 2026): its picture sits behind the band and
+   out of the band's grid, so the heading and its button share one row, the
+   button on the right from 768px and under the text on a phone. */
+.sx-band > picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+}
+
+/* The amenity list beside the heading (home) and under the pictures
+   (amenities page): the site's list with a gold square and a hairline under
+   each amenity, in newspaper columns so 13 amenities split 7 and 6 on a
+   phone and 5, 4 and 4 from 992px, with no lone item on a last row. */
+#amenities .sx-main > .rich-text ul,
+#amenities .sx-after > .rich-text ul {
+  display: block;
+  columns: 2;
+  column-gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#amenities .sx-main > .rich-text li,
+#amenities .sx-after > .rich-text li {
+  position: relative;
+  margin: 0;
+  padding: .65rem 0 .65rem 1.3rem;
+  border-bottom: 1px solid var(--riv-hairline);
+  break-inside: avoid;
+}
+#amenities .sx-main > .rich-text li:before,
+#amenities .sx-after > .rich-text li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  width: .4rem;
+  height: .4rem;
+  background: var(--riv-gold);
+}
+@media (min-width: 992px) {
+  #amenities .sx-main > .rich-text ul,
+  #amenities .sx-after > .rich-text ul { columns: 3; }
+}
+@media (max-width: 479px) {
+  #amenities .sx-main > .rich-text ul,
+  #amenities .sx-after > .rich-text ul { column-gap: 1rem; }
+  #amenities .sx-main > .rich-text li,
+  #amenities .sx-after > .rich-text li { font-size: .92rem; }
+}
