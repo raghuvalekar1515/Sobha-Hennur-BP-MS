@@ -3306,3 +3306,11 @@ p, li, dd, dt, td, th, .footer, .site-footer {
   /* anywhere also lowers the min-content width, so grid and table cells shrink too */
   overflow-wrap: anywhere;
 }
+
+/* The date line under the gallery heading sits on the black gallery band. */
+#gallery .page-date { color: rgba(255, 255, 255, .78); }
+/* The gallery band is black: light intro text, a gold home link and gold buttons. */
+#gallery .text-size-medium { color: rgba(255, 255, 255, .82); }
+#gallery .home-link { color: var(--riv-gold); }
+#gallery > .container > .button-group .button,
+#gallery > .container > .button-group .button:hover { background-color: var(--riv-gold); border-color: var(--riv-gold); color: #000; }
