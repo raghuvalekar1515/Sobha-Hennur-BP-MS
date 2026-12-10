@@ -3420,3 +3420,6 @@ p, li, dd, dt, td, th, .footer, .site-footer {
 .sx-pricelist {
   margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
 }
+
+/* Related-card links: a 24 px tap target on phones. */
+.sx-relcard .heading a { display: inline-block; padding: .3rem 0; }
