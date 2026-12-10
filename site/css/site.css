@@ -3314,3 +3314,109 @@ p, li, dd, dt, td, th, .footer, .site-footer {
 #gallery .home-link { color: var(--riv-gold); }
 #gallery > .container > .button-group .button,
 #gallery > .container > .button-group .button:hover { background-color: var(--riv-gold); border-color: var(--riv-gold); color: #000; }
+
+/* Breadcrumbs, related pages and the home page guide (10 December 2026). */
+.sx-crumbs {
+  margin: 0 0 1.25rem;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--sx-ink-2);
+}
+.sx-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sx-crumbs li + li::before {
+  content: "/";
+  margin-right: .5rem;
+  opacity: .6;
+}
+.sx-crumbs a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+#gallery .sx-crumbs {
+  color: rgba(255, 255, 255, .78);
+}
+.sx-rel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 600px) {
+  .sx-rel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 992px) {
+  .sx-rel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+/* Stacked blocks in one section keep apart, so a picture never meets the block above. */
+.section > .container + .container {
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+.sx-rel .sx-relcard {
+  overflow: hidden;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--sx-rule);
+  border-radius: .5rem;
+  background: #fff;
+  transition: border-color .2s ease;
+}
+.sx-rel .sx-relcard:hover {
+  border-color: var(--sx-ink);
+}
+.sx-relcard h3 {
+  margin: 0 0 .45rem;
+}
+.sx-relcard h3 a {
+  color: var(--sx-ink);
+  text-decoration: none;
+}
+.sx-relcard p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--sx-ink-2);
+}
+.sx-guide .sx-relcard {
+  padding: 0 0 1.1rem;
+}
+.sx-guide .sx-relimg {
+  border-radius: 0;
+}
+.sx-guide .sx-relcard h3,
+.sx-guide .sx-relcard p {
+  padding: 0 1.1rem;
+}
+/* The footer's page list in two columns, so the longer list stays short. */
+.footer_link-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+@media (min-width: 992px) {
+  .footer_grid {
+    grid-template-columns: 12.5rem minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+/* The brochure page puts its form first on a phone, the picture after it. */
+@media (max-width: 767px) {
+  .is-brochure .contact_component .contact_image {
+    order: 2;
+  }
+}
+/* A table's first column breaks only between words. */
+.table_component .table_cell:first-child {
+  overflow-wrap: break-word;
+}
+.sx-pricelist {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+}

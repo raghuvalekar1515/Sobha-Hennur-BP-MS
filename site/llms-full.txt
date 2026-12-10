@@ -79,6 +79,16 @@ Map: https://www.google.com/maps/search/?api=1&query=13.084928%2C77.661576
 - Distances are approximate driving distances.
 - This website is operated by a channel partner and is not the official website of Sobha Limited, whose website is https://www.sobha.com.
 
+## Launch, status and visiting
+
+- Launch: December 2026. K-RERA registration: 9 December 2026, in four phases.
+- Status as of 10 December 2026: RERA registered and launching; prices on request; unit plans, carpet areas and the payment plan come at launch; a model unit is being prepared; early-bird priority selection is planned (tentative).
+- Possession: Phase 1 (Wings 16 to 19) by 30 June 2033; Phase 4 by 30 June 2035, as registered.
+- Density: about 3,107 homes on about 36.35 acres, roughly 85 homes to the acre, in wings of 32 to 38 floors.
+- Likely tenants: people working at Bhartiya City (about 3.4 km) and Manyata Tech Park (about 9 km); students and staff of Kristu Jayanti University (about 4.9 km).
+- Site visits: booked through the form, on weekdays or weekends; the sales team confirms the day, time and meeting point.
+- NRI buyers: tell us your country and a good time to call in your time zone.
+
 ## Pages
 
 - [Home](https://sobhahennur.co.in/): summary, key figures and the register-interest form
@@ -92,6 +102,12 @@ Map: https://www.google.com/maps/search/?api=1&query=13.084928%2C77.661576
 - [Gallery](https://sobhahennur.co.in/gallery): pictures of the towers, a home, gardens, amenities and the clubhouse
 - [About Sobha Limited](https://sobhahennur.co.in/about-builder): the developer, how and where it builds, and its projects in Bengaluru
 - [Sobha Parq City vs Goyal Kannuru](https://sobhahennur.co.in/vs-goyal-kannuru): a side-by-side guide to two projects near Hennur Road
+- [Launch Date](https://sobhahennur.co.in/launch-date): launching December 2026 after K-RERA registration on 9 December 2026; what the launch releases
+- [Status: December 2026](https://sobhahennur.co.in/status): where the project stands this month, phase by phase, updated monthly
+- [Brochure](https://sobhahennur.co.in/brochure): ask for the brochure, or the latest project details if the brochure is not out yet
+- [Investment](https://sobhahennur.co.in/investment): price per sq ft on request, rental demand, growth drivers and risks
+- [Review](https://sobhahennur.co.in/review): our own pros and cons of the project and who it suits
+- [Site Visit](https://sobhahennur.co.in/site-visit): the site address, routed distances, booking a weekday or weekend visit, what to check
 - [FAQs](https://sobhahennur.co.in/faqs): RERA, possession, homes, price, location, amenities and the developer
 - [Contact](https://sobhahennur.co.in/contact-us): register your interest
 
@@ -273,6 +289,22 @@ No. This website records your interest and passes it to the sales team; it does 
 ### What should I check before paying a token?
 
 First, pin down the home itself: type, phase, wing, floor and carpet area, and the RERA number of its phase, checked on rera.karnataka.gov.in. Then the money: the full cost sheet, the payment plan for that home, and written terms for refunding the token if you withdraw. Make the payment to an account held by Sobha Limited, never in cash to a person, and file the receipt.
+
+### When is the launch date of Sobha Parq City?
+
+December 2026. The project was registered with K-RERA on 9 December 2026 in four phases, and the price sheet, unit plans and payment plan come with the launch. The Sobha Parq City launch date page has the timeline, and the status page is updated monthly.
+
+### Is Sobha Parq City a good investment?
+
+It has a listed developer, K-RERA registration and offices within about 9 km, at Bhartiya City (about 3.4 km) and Manyata Tech Park (about 9 km). Against that, completion runs from 30 June 2033 to 30 June 2035 and prices are not out yet. The Sobha Parq City investment page sets out the demand drivers and risks.
+
+### What are the pros and cons of Sobha Parq City?
+
+For: Sobha Limited as developer, registration in four phases, 1 to 4 BHK homes and 13 amenities. Against: a long wait to completion, no prices or sizes yet, and about 3,107 homes in wings of up to 38 floors. Our Sobha Parq City review goes through each.
+
+### Can NRIs buy a home at Sobha Parq City?
+
+NRIs can generally buy residential property in India. Tell us your country and a good time to call in your time zone, and ask the sales team about the payment process for buyers abroad and whether a video walk-through can be arranged.
 
 ### Who runs this website?
 
