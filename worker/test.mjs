@@ -104,13 +104,19 @@ for (const [patch, label] of [
   [{ name: 'A' }, 'name under 2 chars rejected'],
   [{ email: 'not-an-email' }, 'malformed email rejected'],
   [{ email: '' }, 'missing email rejected'],
-  [{ message: '' }, 'missing message rejected'],
   [{ phone: '' }, 'missing phone rejected']
 ]) {
   store.clear();
   const res = await send({ ...valid, ...patch });
   const body = await res.json();
   check(label, res.status === 422 && body.ok === false && store.size === 0, `status ${res.status}`);
+}
+
+store.clear();
+{
+  const res = await send({ ...valid, message: '' }, env, { 'cf-connecting-ip': '7.7.7.7' });
+  const body = await res.json();
+  check('blank message accepted with a default', res.status === 200 && body.ok === true && store.size === 1, `status ${res.status}`);
 }
 
 console.log('\n--- honeypot ---');

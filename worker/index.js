@@ -108,7 +108,8 @@ function validate(input) {
   if (!indianMobile && !plausibleInternational) {
     return { error: "Please enter a valid phone number." };
   }
-  if (lead.message.length < 2) return { error: "Please enter a message." };
+  /* The message box is optional on the forms, so a blank one still makes a lead. */
+  if (lead.message.length < 2) lead.message = "Enquiry through the website form.";
   return { lead };
 }
 
